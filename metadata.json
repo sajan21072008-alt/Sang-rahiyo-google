@@ -1,0 +1,6 @@
+{
+  "name": "Vela",
+  "description": "Real-time direct messaging and social chat with live user search and customizable profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

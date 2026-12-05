@@ -1,0 +1,424 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "User Public Profile",
+      "description": "Publicly discoverable profile for chat search and messaging display. Contains zero PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_.]{3,30}$",
+          "description": "Display handle chosen by the user."
+        },
+        "usernameLower": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_.]{3,30}$",
+          "description": "Lowercase normalized handle for case-insensitive search."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "User's full or preferred display name."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Short profile biography."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Short status note shown in the active notes strip."
+        },
+        "noteSongTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Attached iTunes track title on the user's status note."
+        },
+        "noteSongArtist": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Attached iTunes track artist on the user's status note."
+        },
+        "noteSongPreviewUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https://.*|^clip://[a-zA-Z0-9_\\-]+$",
+          "description": "HTTPS audio preview URL from iTunes Search API or clip:// reference to userNoteClips."
+        },
+        "noteSongArtworkUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https://.*",
+          "description": "HTTPS album artwork URL from iTunes Search API."
+        },
+        "noteSongClipStart": {
+          "type": "number",
+          "description": "Clip start offset in seconds (0-30)."
+        },
+        "noteSongClipEnd": {
+          "type": "number",
+          "description": "Clip end offset in seconds (0-30)."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 45000,
+          "description": "Profile avatar URL, local asset path, or compact compressed data URI."
+        },
+        "isDiscoverable": {
+          "type": "boolean",
+          "description": "Whether the user appears in people search results."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of user's last activity."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "usernameLower",
+        "displayName",
+        "bio",
+        "note",
+        "avatarUrl",
+        "isDiscoverable",
+        "lastActiveAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "User Private Info",
+      "description": "Isolated PII document strictly accessible only by the profile owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "Username Claim",
+      "description": "Unique handle reservation record mapping lowercase username to owner UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "usernameLower": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_.]{3,30}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "usernameLower", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Direct Conversation",
+      "description": "1-on-1 direct message thread between two users.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Bounded pair of 2 participant UIDs."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "participantIds",
+        "createdBy",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationMember": {
+      "title": "Conversation Member State",
+      "description": "Per-participant read receipt and typing presence inside a conversation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastReadAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "typingAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "conversationId", "joinedAt", "lastReadAt", "typingAt"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "Individual real-time message in a conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "heart", "ai"]
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToPreview": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "likedBy": {
+          "type": "array",
+          "description": "Bounded list of up to 2 UIDs who reacted with a heart."
+        },
+        "isDeleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "senderId",
+        "text",
+        "type",
+        "replyToId",
+        "replyToPreview",
+        "likedBy",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserNoteClip": {
+      "title": "User Note Audio Clip",
+      "description": "Trimmed 30-second MP3 audio clip uploaded by a user for their chat note.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "audioDataUrl": {
+          "type": "string",
+          "maxLength": 550000,
+          "pattern": "^$|^data:audio/mpeg;base64,.*"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "audioDataUrl", "durationSec", "updatedAt"]
+    },
+    "UserChatSetting": {
+      "title": "User Chat Setting",
+      "description": "Per-user private chat preferences for pinning, deleting/clearing, and password-locking a conversation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "pinnedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "isHidden": {
+          "type": "boolean"
+        },
+        "clearedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lockHash": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^$|^pbkdf2\\$[a-f0-9]{32}\\$[a-f0-9]{64}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "conversationId", "isPinned", "isHidden", "lockHash", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public profile records for user discovery, search, and chat headers."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII records isolated to the owning user."
+    },
+    "/users/{userId}/chatSettings/{conversationId}": {
+      "schema": { "$ref": "#/entities/UserChatSetting" },
+      "description": "Private per-user chat pin, delete/clear timestamp, and PBKDF2 password lock hash."
+    },
+    "/userNoteClips/{userId}": {
+      "schema": { "$ref": "#/entities/UserNoteClip" },
+      "description": "On-demand 30-second audio clips uploaded for user status notes."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique lowercase username reservation documents."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct 1-on-1 conversation metadata and latest message preview."
+    },
+    "/conversations/{conversationId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/ConversationMember" },
+      "description": "Participant membership, read receipts, and typing timestamps."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Ordered real-time chat messages for a conversation."
+    }
+  }
+}
